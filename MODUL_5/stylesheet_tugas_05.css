@@ -1,0 +1,110 @@
+:root {
+  --kuning: #f4c20d;
+  --biru: #1c3a8f;
+  --biru-tua: #12275f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #fff;
+  background: var(--biru-tua);
+}
+
+/* Latar: foto kampus apa adanya, tanpa lapisan warna */
+.latar {
+  display: flex;
+  flex-direction: column;
+  min-height: 150vh;
+  background: url("uniku.jpg") center / cover no-repeat var(--biru);
+}
+
+/* Papan judul menempel di atas panel, seperti papan nama gedung */
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 45vh;
+  padding: 60px 5vw 0;
+}
+.papan {
+  padding: 20px 32px 18px;
+  color: var(--biru-tua);
+  background: var(--kuning);
+}
+.papan p {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.papan h1 {
+  font-size: clamp(26px, 4.5vw, 44px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Panel galeri */
+.panel { padding: 28px 5vw 40px; background: var(--biru-tua); }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #fff;
+  border: 3px solid #fff;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  cursor: zoom-in;
+  transition: outline-color 0.15s;
+}
+.gallery img:hover { outline-color: var(--kuning); }
+
+/* Modal: menutupi layar, tersembunyi sampai gambar diklik */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+/* Isi modal selalu di tengah layar */
+.modal-isi {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.modal-isi img {
+  display: block;
+  max-width: 90vw;
+  max-height: 78vh;
+  border: 4px solid #fff;
+}
+
+/* Tombol Close */
+.tutup {
+  position: absolute;
+  top: -46px;
+  right: 0;
+  padding: 8px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--biru-tua);
+  background: var(--kuning);
+  border: 0;
+  cursor: pointer;
+}
+.tutup:hover { background: #ffd43b; }
